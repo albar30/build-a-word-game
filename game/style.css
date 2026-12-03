@@ -1,0 +1,49 @@
+/* WORD MARKET: a green felt trading floor, gold for money, red for a crash. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #0d1a12; color: #eef5ee; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#app { max-width: 1020px; margin: 0 auto; padding: 16px 20px 28px; }
+#topbar { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+#brand { font-size: 30px; font-weight: 800; letter-spacing: 2px; color: #f2c94c; }
+.stat { font-size: 20px; font-weight: 700; background: #16281c; border: 1px solid #2c4a34; border-radius: 8px; padding: 6px 12px; }
+#goal { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+#goal-label { font-weight: 700; font-size: 15px; color: #b9c9bb; }
+#goal-bar { width: 180px; height: 14px; background: #16281c; border: 1px solid #2c4a34; border-radius: 7px; overflow: hidden; }
+#goal-fill { height: 100%; width: 20%; background: #f2c94c; transition: width 0.3s; }
+.event { margin: 14px 0 4px; padding: 10px 14px; font-size: 18px; font-weight: 700; text-align: center; background: #12351f; border: 1px solid #2c4a34; border-radius: 8px; color: #9be29b; }
+.event.crash { background: #3a1414; border-color: #6e2a2a; color: #f0a3a3; }
+#board { margin-top: 12px; }
+#rack-label, #sales-label { font-size: 13px; letter-spacing: 1px; color: #9db3a0; margin: 10px 0 8px; }
+#rack { display: flex; gap: 10px; }
+.tile { position: relative; flex: 1; min-height: 96px; background: #f5f0dc; color: #14261a; border: 3px solid #d8cfae; border-bottom-width: 6px; border-radius: 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.tile:hover { border-color: #f2c94c; }
+.tile .letter { font-size: 44px; font-weight: 800; line-height: 1; }
+.tile .price { font-size: 17px; font-weight: 700; color: #2c6e3f; margin-top: 4px; }
+.tile.picked { background: #f2c94c; border-color: #b98f1d; transform: translateY(4px); border-bottom-width: 2px; }
+.tile.picked .price { color: #5c4a00; }
+.tile .order { position: absolute; top: 6px; left: 10px; font-size: 14px; font-weight: 800; color: #5c4a00; }
+#word-line { display: flex; align-items: baseline; gap: 16px; min-height: 64px; margin-top: 16px; }
+#word { font-size: 46px; font-weight: 800; letter-spacing: 6px; min-width: 280px; }
+#preview { font-size: 22px; font-weight: 700; color: #f2c94c; }
+#feedback { min-height: 28px; font-size: 18px; margin: 4px 0 12px; }
+#feedback.good { color: #7be495; }
+#feedback.warn { color: #f2c94c; }
+#feedback.error { color: #ff8f8f; }
+#feedback.info { color: #b9c9bb; }
+#actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 17px; font-weight: 700; padding: 12px 18px; border-radius: 8px; border: 1px solid #2c4a34; background: #16281c; color: #eef5ee; cursor: pointer; }
+.btn:hover { border-color: #f2c94c; }
+.btn.primary { background: #f2c94c; color: #14261a; border-color: #b98f1d; }
+.btn.big { font-size: 20px; padding: 14px 28px; margin-top: 18px; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+#sales { margin-top: 18px; }
+#history { margin: 0; padding-left: 22px; font-size: 16px; line-height: 1.7; color: #cfe0d2; }
+#history li b { color: #f2c94c; }
+#overlay { position: fixed; inset: 0; background: rgba(6, 12, 8, 0.86); display: flex; align-items: center; justify-content: center; z-index: 10; }
+#overlay.hidden { display: none; }
+#panel { width: 640px; max-width: 92vw; background: #122419; border: 2px solid #2c4a34; border-radius: 14px; padding: 28px 34px; text-align: center; }
+#panel h1 { margin: 0 0 6px; font-size: 42px; letter-spacing: 2px; color: #f2c94c; }
+#panel-body { text-align: left; font-size: 17px; line-height: 1.55; color: #d7e5d8; }
+#panel-body .twist { color: #f2c94c; font-weight: 700; }
+#panel-body .big-number { font-size: 22px; font-weight: 800; color: #7be495; }
+#panel-prompt { margin-top: 16px; font-size: 15px; color: #9db3a0; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
